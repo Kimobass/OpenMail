@@ -17,7 +17,8 @@ Interface mail **libre, gratuite et modulable**, écrite en Rust.
 cargo run -p openmail-tui
 ```
 
-`↑`/`↓` (ou `j`/`k`) pour naviguer, `q` pour quitter.
+`↑`/`↓` (ou `j`/`k`) pour naviguer, `c` pour écrire un message, `r` pour répondre, `q` pour quitter.
+Dans la fenêtre d'écriture : `Tab` pour changer de champ, `Ctrl+S` pour envoyer, `Échap` pour annuler.
 
 Sans configuration, OpenMail démarre en **mode démo**. Pour brancher un vrai compte :
 
@@ -27,10 +28,12 @@ Sans configuration, OpenMail démarre en **mode démo**. Pour brancher un vrai c
 ## Feuille de route
 
 - [x] Backend IMAP/SMTP
-- [ ] Fenêtre de composition dans l'interface
+- [x] Écrire, répondre et envoyer depuis l'interface
+- [ ] Stockage sécurisé du mot de passe (trousseau du système)
+- [ ] Recherche dans les mails
+- [ ] Plusieurs comptes et dossiers
 - [x] Configuration des comptes (fichier TOML)
 - [ ] Chargement de modules dynamiques (WASM)
-- [ ] Composition et envoi de mails
 
 ## Charte graphique
 

@@ -56,7 +56,7 @@ pub trait MailBackend {
 }
 
 /// Un brouillon prêt à être envoyé.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Draft {
     pub to: Vec<String>,
     pub subject: String,

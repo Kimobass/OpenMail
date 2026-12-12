@@ -15,8 +15,7 @@ pub struct Config {
     #[serde(default = "default_password_env")]
     pub password_env: String,
     pub imap: Server,
-    /// Utilisé par la future fenêtre de composition (envoi).
-    #[allow(dead_code)]
+    /// Serveur d'envoi.
     pub smtp: Option<Server>,
 }
 
