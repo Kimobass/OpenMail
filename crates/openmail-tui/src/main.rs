@@ -325,14 +325,6 @@ mod tests {
         app.on_key(k(KeyCode::Backspace));
         let mut term = Terminal::new(TestBackend::new(120, 24)).unwrap();
         term.draw(|f| app.draw(f)).unwrap();
-        let rows: Vec<String> = term
-            .backend()
-            .buffer()
-            .content()
-            .chunks(120)
-            .map(|r| r.iter().map(|c| c.symbol()).collect())
-            .collect();
-        println!("{}", rows.join("\n"));
         app.on_key(KeyEvent::new(KeyCode::Char('s'), KeyModifiers::CONTROL));
         assert!(app.composer.is_none());
         assert!(matches!(&app.status, Some((t, true)) if t.contains("ami@example.org")));
