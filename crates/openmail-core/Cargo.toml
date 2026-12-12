@@ -1,0 +1,7 @@
+[package]
+name = "openmail-core"
+description = "Modèles de données et abstraction des backends mail d'OpenMail"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true

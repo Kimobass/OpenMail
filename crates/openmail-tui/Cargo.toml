@@ -1,0 +1,17 @@
+[package]
+name = "openmail-tui"
+description = "Interface terminal d'OpenMail"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "openmail"
+path = "src/main.rs"
+
+[dependencies]
+openmail-core = { path = "../openmail-core" }
+openmail-plugin = { path = "../openmail-plugin" }
+ratatui = "0.29"
+crossterm = "0.28"

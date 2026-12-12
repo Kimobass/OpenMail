@@ -1,0 +1,10 @@
+[package]
+name = "openmail-plugin"
+description = "Système de modules (plugins) d'OpenMail"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+openmail-core = { path = "../openmail-core" }
