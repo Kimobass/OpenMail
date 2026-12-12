@@ -50,9 +50,22 @@ pub type Result<T> = std::result::Result<T, MailError>;
 /// Source de mails. Chaque protocole est un module indépendant qui implémente ce trait.
 pub trait MailBackend {
     fn name(&self) -> &str;
-    fn folders(&self) -> Result<Vec<Folder>>;
-    fn messages(&self, folder: &str) -> Result<Vec<Message>>;
+    fn folders(&mut self) -> Result<Vec<Folder>>;
+    fn messages(&mut self, folder: &str) -> Result<Vec<Message>>;
     fn mark_read(&mut self, folder: &str, id: &MessageId) -> Result<()>;
+}
+
+/// Un brouillon prêt à être envoyé.
+#[derive(Debug, Clone)]
+pub struct Draft {
+    pub to: Vec<String>,
+    pub subject: String,
+    pub body: String,
+}
+
+/// Envoi de mails (SMTP, API…). Séparé de la lecture pour pouvoir combiner librement les modules.
+pub trait MailSender {
+    fn send(&self, draft: &Draft) -> Result<()>;
 }
 
 /// Backend en mémoire, utile pour la démo et les tests.
@@ -100,14 +113,14 @@ impl MailBackend for MemoryBackend {
         "mémoire (démo)"
     }
 
-    fn folders(&self) -> Result<Vec<Folder>> {
+    fn folders(&mut self) -> Result<Vec<Folder>> {
         Ok(vec![Folder {
             name: "INBOX".into(),
             unread: self.inbox.iter().filter(|m| !m.read).count(),
         }])
     }
 
-    fn messages(&self, folder: &str) -> Result<Vec<Message>> {
+    fn messages(&mut self, folder: &str) -> Result<Vec<Message>> {
         match folder {
             "INBOX" => Ok(self.inbox.clone()),
             other => Err(MailError::NotFound(other.into())),

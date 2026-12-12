@@ -1,5 +1,7 @@
 //! Interface terminal d'OpenMail (démo) : ↑/↓ ou j/k pour naviguer, q pour quitter.
 
+mod config;
+
 use crossterm::event::{self, Event, KeyCode, KeyEventKind};
 use openmail_core::{MailBackend, MemoryBackend, Message};
 use openmail_plugin::{KeywordTagger, PluginRegistry};
@@ -18,8 +20,7 @@ struct App {
 }
 
 impl App {
-    fn new() -> Self {
-        let backend: Box<dyn MailBackend> = Box::new(MemoryBackend::demo());
+    fn new(backend: Box<dyn MailBackend>) -> Self {
         let mut plugins = PluginRegistry::new();
         plugins.register(Box::new(KeywordTagger {
             keyword: "module".into(),
@@ -106,8 +107,20 @@ impl App {
     }
 }
 
-fn run(mut terminal: DefaultTerminal) -> std::io::Result<()> {
-    let mut app = App::new();
+/// Choisit le backend : IMAP si un fichier de configuration existe, sinon démo.
+fn pick_backend() -> Result<Box<dyn MailBackend>, String> {
+    match config::load()? {
+        None => Ok(Box::new(MemoryBackend::demo())),
+        Some(cfg) => {
+            let server = cfg.server(&cfg.imap)?;
+            let backend = openmail_net::ImapBackend::connect(&server).map_err(|e| e.to_string())?;
+            Ok(Box::new(backend))
+        }
+    }
+}
+
+fn run(mut terminal: DefaultTerminal, backend: Box<dyn MailBackend>) -> std::io::Result<()> {
+    let mut app = App::new(backend);
     app.move_by(0);
     loop {
         terminal.draw(|f| app.draw(f))?;
@@ -126,8 +139,16 @@ fn run(mut terminal: DefaultTerminal) -> std::io::Result<()> {
 }
 
 fn main() -> std::io::Result<()> {
+    // Connexion avant d'ouvrir l'interface, pour afficher clairement une éventuelle erreur.
+    let backend = match pick_backend() {
+        Ok(b) => b,
+        Err(e) => {
+            eprintln!("OpenMail : {e}");
+            std::process::exit(1);
+        }
+    };
     let terminal = ratatui::init();
-    let result = run(terminal);
+    let result = run(terminal, backend);
     ratatui::restore();
     result
 }

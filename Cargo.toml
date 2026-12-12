@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/openmail-core", "crates/openmail-plugin", "crates/openmail-tui"]
+members = ["crates/openmail-core", "crates/openmail-plugin", "crates/openmail-net", "crates/openmail-tui"]
 
 [workspace.package]
 version = "0.1.0"

@@ -1,0 +1,13 @@
+[package]
+name = "openmail-net"
+description = "Backends réseau d'OpenMail : lecture IMAP et envoi SMTP"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+openmail-core = { path = "../openmail-core" }
+imap = { version = "3.0.0-alpha.15", default-features = false, features = ["rustls-tls"] }
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "rustls-tls", "builder"] }
+mail-parser = "0.11"

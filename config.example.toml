@@ -1,0 +1,14 @@
+# Copier dans ~/.config/openmail/config.toml
+# Le mot de passe se met dans la variable d'environnement OPENMAIL_PASSWORD
+# (pour Gmail/Outlook : un « mot de passe d'application »).
+
+email = "moi@example.org"
+# username = "moi"            # si différent de l'adresse
+
+[imap]
+host = "imap.example.org"
+port = 993
+
+[smtp]
+host = "smtp.example.org"
+port = 465
