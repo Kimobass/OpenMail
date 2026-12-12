@@ -32,6 +32,10 @@ Sans configuration, OpenMail démarre en **mode démo**. Pour brancher un vrai c
 - [ ] Chargement de modules dynamiques (WASM)
 - [ ] Composition et envoi de mails
 
+## Charte graphique
+
+Couleurs, logo et règles d'interface : [docs/CHARTE_GRAPHIQUE.md](docs/CHARTE_GRAPHIQUE.md).
+
 ## Licence
 
 [MIT](LICENSE)

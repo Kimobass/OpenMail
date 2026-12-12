@@ -1,14 +1,15 @@
 //! Interface terminal d'OpenMail (démo) : ↑/↓ ou j/k pour naviguer, q pour quitter.
 
 mod config;
+mod theme;
 
 use crossterm::event::{self, Event, KeyCode, KeyEventKind};
 use openmail_core::{MailBackend, MemoryBackend, Message};
 use openmail_plugin::{KeywordTagger, PluginRegistry};
 use ratatui::{
     layout::{Constraint, Layout},
-    style::{Modifier, Style},
-    widgets::{Block, Borders, List, ListItem, ListState, Paragraph, Wrap},
+    text::{Line, Span},
+    widgets::{Block, BorderType, Borders, List, ListItem, ListState, Paragraph, Wrap},
     DefaultTerminal, Frame,
 };
 
@@ -63,45 +64,75 @@ impl App {
             Layout::horizontal([Constraint::Percentage(40), Constraint::Percentage(60)])
                 .areas(f.area());
 
+        f.render_widget(Block::default().style(theme::base()), f.area());
+        let panel = |title: String, active: bool| {
+            Block::default()
+                .borders(Borders::ALL)
+                .border_type(BorderType::Rounded)
+                .border_style(if active {
+                    theme::border_active()
+                } else {
+                    theme::border_inactive()
+                })
+                .title(Span::styled(title, theme::title()))
+                .padding(ratatui::widgets::Padding::horizontal(1))
+        };
+
         let items: Vec<ListItem> = self
             .messages
             .iter()
             .map(|(m, tags)| {
-                let mark = if m.read { "  " } else { "● " };
-                let tags = tags.iter().map(|t| format!(" [{t}]")).collect::<String>();
-                ListItem::new(format!("{mark}{} — {}{tags}", m.from, m.subject))
+                let (marker, text_style) = if m.read {
+                    (Span::raw("  "), theme::read())
+                } else {
+                    (Span::styled("● ", theme::unread_marker()), theme::unread())
+                };
+                let mut spans = vec![
+                    marker,
+                    Span::styled(format!("{} — {}", m.from, m.subject), text_style),
+                ];
+                spans.extend(
+                    tags.iter()
+                        .map(|t| Span::styled(format!(" [{t}]"), theme::tag())),
+                );
+                ListItem::new(Line::from(spans))
             })
             .collect();
         let title = format!(
-            " Boîte de réception · {} · modules : {} ",
+            " ✉ OpenMail · {} · modules : {} ",
             self.backend.name(),
             self.plugins.names().join(", ")
         );
         let list = List::new(items)
-            .block(Block::default().borders(Borders::ALL).title(title))
-            .highlight_style(Style::default().add_modifier(Modifier::REVERSED));
+            .block(panel(title, true))
+            .highlight_style(theme::selected());
         f.render_stateful_widget(list, list_area, &mut self.state);
 
-        let body = self
+        let body: Vec<Line> = self
             .state
             .selected()
             .and_then(|i| self.messages.get(i))
             .map(|(m, _)| {
-                format!(
-                    "De : {}\nÀ : {}\nObjet : {}\n\n{}",
-                    m.from,
-                    m.to.join(", "),
-                    m.subject,
-                    m.body
-                )
+                let meta = |k: &str, v: String| {
+                    Line::from(vec![
+                        Span::styled(format!("{k} "), theme::read()),
+                        Span::raw(v),
+                    ])
+                };
+                let mut lines = vec![
+                    meta("De :", m.from.clone()),
+                    meta("À :", m.to.join(", ")),
+                    Line::from(Span::styled(m.subject.clone(), theme::title())),
+                    Line::raw(""),
+                ];
+                lines.extend(m.body.lines().map(|l| Line::raw(l.to_string())));
+                lines
             })
             .unwrap_or_default();
         f.render_widget(
-            Paragraph::new(body).wrap(Wrap { trim: false }).block(
-                Block::default()
-                    .borders(Borders::ALL)
-                    .title(" Message (q pour quitter) "),
-            ),
+            Paragraph::new(body)
+                .wrap(Wrap { trim: false })
+                .block(panel(" Message · q pour quitter ".into(), false)),
             view_area,
         );
     }
@@ -151,4 +182,28 @@ fn main() -> std::io::Result<()> {
     let result = run(terminal, backend);
     ratatui::restore();
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ratatui::{backend::TestBackend, Terminal};
+
+    #[test]
+    fn renders_demo_inbox() {
+        let mut app = App::new(Box::new(MemoryBackend::demo()));
+        app.move_by(0);
+        let (w, h) = (180, 9);
+        let mut term = Terminal::new(TestBackend::new(w, h)).unwrap();
+        term.draw(|f| app.draw(f)).unwrap();
+        let cells = term.backend().buffer().content();
+        let rows: Vec<String> = cells
+            .chunks(w as usize)
+            .map(|r| r.iter().map(|c| c.symbol()).collect())
+            .collect();
+        let screen = rows.join("\n");
+        println!("{screen}");
+        assert!(screen.contains("OpenMail"));
+        assert!(screen.contains("[idée]"));
+    }
 }
