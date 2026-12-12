@@ -135,35 +135,109 @@ footer .word{color:#fff;font-size:28px;margin-bottom:8px}
  .side,.read{display:none}
 }
 @media(prefers-reduced-motion:reduce){.st,.st:hover{transition:none}}
+
+.hero .wrap{display:block;padding-top:0;padding-bottom:0}
+.hero .hread p{color:#25305A;font-size:15px}
+.hero .top{display:block;text-align:center;padding-top:56px;padding-bottom:40px}
+.hero .top p{margin-inline:auto;max-width:56ch}
+.hero .top .btns{justify-content:center}
+.brandline{display:inline-flex;align-items:center;gap:12px;margin-bottom:26px}
+.hero{padding-bottom:64px}
+.hwin{background:#fff;color:var(--marine);border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -30px #050B2E99;position:relative}
+.hbody{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.25fr);min-height:470px;font-size:14px;position:relative}
+.hside{background:#F4F6FE;padding:18px 14px;display:flex;flex-direction:column;gap:3px}
+.hside .new{background:var(--rouge);color:#fff;border-radius:999px;font-weight:700;padding:10px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.hside .it{padding:8px 12px;border-radius:10px;display:flex;justify-content:space-between;color:#4A5578}
+.hside .on{background:#fff;color:var(--cobalt);font-weight:700;box-shadow:0 1px 3px #0D1A4A1A}
+.albumlbl{margin-top:auto;font-size:12px;color:#4A5578;padding:0 4px 6px}
+.hside .mods{display:flex;gap:7px;flex-wrap:wrap;padding:0 4px}
+.hside .mods span{width:24px;height:30px;border-radius:2px;background-clip:padding-box;outline:2px dotted #fff;outline-offset:-2px}
+kbd{font:600 11px "Martian Mono",monospace;padding:2px 6px;border-radius:5px;background:#0D1A4A12;color:inherit;border:1px solid #0D1A4A22}
+.hside .new kbd{background:#ffffff33;border-color:#fff6}
+.hlist{border-right:1px solid #E3E8F7;overflow:hidden}
+.grp{font-size:12px;font-weight:700;color:#4A5578;padding:14px 18px 6px;display:flex;justify-content:space-between}
+.hrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:10px 18px;align-items:center}
+.hrow.sel{background:#EEF2FF;box-shadow:inset 3px 0 var(--cobalt)}
+.hrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .s{color:#4A5578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.hrow .t{font-size:12px;color:#4A5578}
+.hrow.u b{color:var(--marine)} .hrow.u .t{color:var(--rouge);font-weight:700}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.hread{padding:24px 28px}
+.hread .from{display:flex;gap:12px;align-items:center;margin-bottom:18px;font-size:14px}
+.hread .from span{color:#4A5578}
+.hread h3{font-size:22px;color:var(--marine)}
+.reply{margin-top:22px;border:1px solid #D3DCF5;border-radius:12px;padding:14px 16px;color:#7B88B8;display:flex;justify-content:space-between}
+.palette{position:absolute;left:50%;top:190px;transform:translateX(-36%);width:min(440px,70%);background:#fff;border-radius:14px;box-shadow:0 30px 60px -10px #0D1A4A55,0 0 0 1px #D3DCF5;overflow:hidden}
+.pin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #E3E8F7;font-size:16px}
+.pin kbd{margin-left:auto}.mag{color:var(--cobalt);font-size:18px}
+.caret{display:inline-block;width:2px;height:18px;background:var(--cobalt);margin-left:-8px}
+@media (prefers-reduced-motion:no-preference){.caret{animation:blink 1s steps(1) infinite}.palette{animation:pop .4s .6s cubic-bezier(.2,1.4,.4,1) both}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateX(-36%) translateY(10px) scale(.96)}}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;font-size:14px}
+.pr.sel{background:#EEF2FF;color:var(--cobalt);font-weight:700}
+.insp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:32px}
+.insp div{border-top:3px solid var(--cobalt);padding-top:16px}
+.insp b{font-family:Archivo,sans-serif;font-stretch:112%;font-size:20px;display:block;margin-bottom:6px}
+.insp em{font-style:normal;color:var(--soft);display:block;font-size:15px;margin-bottom:8px}
+@media(max-width:860px){.hbody{grid-template-columns:minmax(0,1fr)}.hside,.hread{display:none}.palette{left:5%;transform:none;width:90%}}
+@media(max-width:860px) and (prefers-reduced-motion:no-preference){@keyframes pop{from{opacity:0}}}
 </style>
 </head>
 <body>
 <div class="avion" role="presentation"></div>
 <header class="hero">
+ <div class="wrap top">
+  <div class="brandline"><div id="heroMark" style="width:44px"></div><span class="word" style="font-size:24px;color:#fff">Open<span>Mail</span></span></div>
+  <h1>Ton courrier, tes règles.</h1>
+  <p>Un client mail libre, gratuit et rapide comme l'éclair au clavier. Tu ajoutes les fonctions dont tu as besoin, comme on colle des timbres.</p>
+  <div class="btns"><a class="btn main" href="#timbres">Voir les modules</a><a class="btn alt" href="https://github.com/Kimobass/OpenMail">Code source sur GitHub</a></div>
+ </div>
  <div class="wrap">
-  <div>
-   <h1>Ton courrier, tes règles.</h1>
-   <p>OpenMail est un client mail libre et gratuit. Tu commences avec l'essentiel, puis tu ajoutes des fonctions comme on colle des timbres : anti-spam, chiffrement, calendrier… Chaque module ne coûte rien.</p>
-   <div class="btns"><a class="btn main" href="#timbres">Voir les modules</a><a class="btn alt" href="https://github.com/Kimobass/OpenMail">Code source sur GitHub</a></div>
+  <div class="hwin" aria-label="Aperçu de l'application OpenMail">
+   <div class="avion" style="height:6px"></div>
+   <div class="hbody">
+    <nav class="hside">
+     <div class="new">Écrire <kbd>C</kbd></div>
+     <div class="it on"><span>Réception</span><span>3</span></div><div class="it"><span>À relancer</span><span>1</span></div><div class="it"><span>Envoyés</span></div><div class="it"><span>Archives</span></div>
+     <div class="albumlbl">Mon album</div><div class="mods" id="heroMods"></div>
+    </nav>
+    <div class="hlist" id="heroList"></div>
+    <article class="hread">
+     <div class="from"><span class="av" style="background:#E8412C">B</span><div><b>Bob Martin</b><br><span>bob@example.org · 10:42</span></div></div>
+     <h3>Idée de module : un filtre anti-spam</h3>
+     <p>Salut ! Et si on publiait un module anti-spam dans l'album ? Je peux m'occuper des règles de base, tu gères l'interface ?</p>
+     <div class="reply">Répondre à Bob… <span><kbd>R</kbd></span></div>
+    </article>
+    <div class="palette" role="dialog" aria-label="Palette de commandes">
+     <div class="pin"><span class="mag">⌕</span> archiv<span class="caret"></span><kbd>⌘K</kbd></div>
+     <div class="pr sel"><span>Archiver la conversation</span><kbd>E</kbd></div>
+     <div class="pr"><span>Archiver tous les mails lus</span><kbd>⇧E</kbd></div>
+     <div class="pr"><span>Ouvrir le dossier Archives</span><kbd>G A</kbd></div>
+    </div>
+   </div>
   </div>
-  <div class="stage" aria-hidden="true">
-   <div class="big" id="bigStamp"></div>
-   <svg class="postmark" viewBox="0 0 200 200">
-    <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-    <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/>
-    <circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="3"/>
-    <text font-family="Archivo" font-stretch="125%" font-weight="800" font-size="17" fill="currentColor" letter-spacing="3"><textPath href="#ring">OPENMAIL · LIBRE · ÉCRIT EN RUST ·</textPath></text>
-    <text x="100" y="98" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="currentColor">0,00 €</text>
-    <text x="100" y="122" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="13" fill="currentColor">licence MIT</text>
-    <g stroke="currentColor" stroke-width="5" fill="none"><path d="M-40 70 q20 -10 40 0 t40 0"/><path d="M-40 100 q20 -10 40 0 t40 0"/><path d="M-40 130 q20 -10 40 0 t40 0"/></g>
-   </svg>
-  </div>
+  <p class="note" style="color:#AFC0FF;margin-top:14px;font-size:14px">Maquette avec des mails d'exemple. La palette de commandes et les sections de la boîte sont des pistes, pas encore codées.</p>
  </div>
 </header>
 <div class="avion" role="presentation"></div>
 
 <main>
 <section>
+ <div class="wrap">
+  <h2>Ce qu'on prend aux meilleurs</h2>
+  <p class="lede">Les clients mail les plus appréciés ont chacun une idée forte. OpenMail les réunit, en libre et gratuit.</p>
+  <div class="insp">
+   <div><b>Tout au clavier</b><em>Inspiré de Superhuman</em>Une palette de commandes <kbd>⌘K</kbd> et un raccourci d'une lettre pour chaque action. Déjà en place : <kbd>C</kbd> écrire, <kbd>R</kbd> répondre.</div>
+   <div><b>Une boîte qui trie</b><em>Inspiré de Spark et Hey</em>Les personnes d'abord, puis les notifications, puis les lettres d'info. Chaque groupe se replie.</div>
+   <div><b>Sobre et rapide</b><em>Inspiré de Mimestream</em>Pas d'effets gratuits : du blanc, une couleur de marque, et une appli native en Rust qui s'ouvre instantanément.</div>
+   <div><b>Ce qu'eux n'ont pas</b><em>Propre à OpenMail</em>Libre (MIT), gratuit, et modulable : l'album de timbres permet d'ajouter ou retirer chaque fonction.</div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
  <div class="wrap">
   <h2>Le logo : un timbre, une enveloppe, un M</h2>
   <p class="lede">Le rabat de l'enveloppe dessine le M d'OpenMail. Le bord perforé du timbre rappelle que tout se découpe et s'ajoute. Rouge et bleu viennent des enveloppes « par avion » : on reconnaît le courrier au premier coup d'œil.</p>
@@ -251,7 +325,6 @@ const C={cobalt:'#1F3BD1',rouge:'#E8412C',marine:'#0D1A4A',ciel:'#EAF0FF'};
 // Le logo : timbre perforé + enveloppe dont le rabat forme un M
 const mark=(bg,fg,acc)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="${bg}"/><rect x="16" y="28" width="68" height="50" rx="6" fill="none" stroke="${fg}" stroke-width="7"/><path d="M22 36 L50 58 L78 36" fill="none" stroke="${acc}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const stamp=(inner)=>`<div class="stamp"><div>${inner}</div></div>`;
-document.getElementById('bigStamp').innerHTML=stamp(mark(C.rouge,'#fff','#fff')).replace('class="stamp"','class="stamp" style="height:100%"');
 document.getElementById('lockStamp').innerHTML=stamp(mark(C.cobalt,'#fff',C.rouge.replace('#E8412C','#FFB3A8')));
 document.getElementById('iconDark').innerHTML=`<svg viewBox="0 0 100 100" aria-label="Icône"><rect width="100" height="100" rx="24" fill="${C.cobalt}"/><rect x="18" y="30" width="64" height="46" rx="6" fill="none" stroke="#fff" stroke-width="7"/><path d="M24 38 L50 58 L76 38" fill="none" stroke="#FF7A66" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="0" y="0" width="100" height="8" fill="${C.rouge}"/></svg>`;
 
@@ -288,6 +361,11 @@ document.getElementById('widths').innerHTML=[70,90,110,125].map(w=>`<span style=
 
 const rows=[['bob@example.org','Idée de module',1,'idée',1],['carol@example.org','Réunion jeudi',1,'',0],['alice@example.org','Bienvenue sur OpenMail',0,'',0],['dev@example.org','Version 0.2 publiée',0,'',0]];
 document.getElementById('rows').innerHTML=rows.map(([f,s,u,t,sel])=>`<div class="row${u?' unread':''}${sel?' sel':''}"><b style="font-weight:${u?700:400}">${f}${t?`<span class="chip">${t}</span>`:''}</b><span class="s">${s}</span></div>`).join('');
+
+document.getElementById('heroMark').innerHTML=stamp(mark(C.rouge,'#fff','#fff'));
+document.getElementById('heroMods').innerHTML=mods.map(m=>`<span title="${m[0]}" style="background:${m[2]}"></span>`).join('');
+const L=[['Personnes',[['B','#E8412C','Bob Martin','Idée de module : un filtre anti-spam','10:42',1,1],['C','#1F3BD1','Carol Dupuis','Réunion jeudi, 14 h ?','09:15',1,0],['A','#0E8F6A','Alice','Merci pour la démo !','Hier',0,0]]],['Notifications',[['G','#0D1A4A','GitHub','Nouvelle étoile sur OpenMail','08:02',1,0],['F','#7B88B8','Facture','Ton reçu de décembre','Lun.',0,0]]],['Lettres d\'info',[['R','#C77700','Rust Weekly','Les nouveautés de la semaine','Dim.',0,0]]]];
+document.getElementById('heroList').innerHTML=L.map(([g,rs])=>`<div class="grp"><span>${g}</span><span>${rs.length}</span></div>`+rs.map(([i,c,n,sj,t,u,sel])=>`<div class="hrow${u?' u':''}${sel?' sel':''}"><span class="av" style="background:${c}">${i}</span><div><b style="font-weight:${u?700:400}">${n}</b><span class="s">${sj}</span></div><span class="t">${t}</span></div>`).join('')).join('');
 }
 </script>
 </body>
