@@ -1,68 +1,47 @@
-# Charte graphique d'OpenMail
+# Charte graphique d'OpenMail : « Par avion »
 
-> Libre, calme, modulable. OpenMail doit donner l'impression d'un outil sobre
-> qu'on a envie de garder ouvert toute la journée.
+Planche visuelle complète : [`docs/charte/index.html`](charte/index.html) (à ouvrir dans un navigateur).
 
-## 1. Personnalité
+## Idée
 
-| On est… | On n'est pas… |
-|---|---|
-| Clair, sobre, rassurant | Tape-à-l'œil, chargé |
-| Ouvert (libre, transparent) | Fermé, « boîte noire » |
-| Modulable : chaque brique se voit | Monolithique |
+OpenMail emprunte l'univers du courrier par avion : la bordure rouge et bleue des enveloppes aériennes, les timbres et les tampons de la poste.
+**Les modules sont des timbres** : on les colle dans son album, ils coûtent toujours 0,00 €.
 
-Ton des textes : tutoiement, phrases courtes, pas de jargon (« Connexion refusée : vérifie ton mot de passe », pas « AUTH FAILED 535 »).
+## Logo
 
-## 2. Logo
+- **Principal** : un timbre perforé ; dedans, une enveloppe dont le rabat dessine le **M**.
+- **Icône d'appli** : l'enveloppe blanche sur un carré cobalt arrondi, avec un liseré rouge.
+- **Monogramme** : le M seul, d'une couleur (favicon, tampon, autocollant).
+- Nom : **OpenMail**, « Open » en Archivo Black élargie, « Mail » en Archivo Regular.
 
-Une enveloppe ouverte dont le rabat forme un chevron `>`, clin d'œil au terminal et à l'ouverture.
+## Couleurs
 
-```
-  ╭───────────╮
-  │ ╲       ╱ │   OpenMail
-  │   ╲ › ╱   │
-  ╰───────────╯
-```
-
-- Nom : **OpenMail**, en un mot, « O » et « M » en majuscule.
-- Logotype : `Open` en Nuage, `Mail` en Sarcelle.
-- Zone de protection : au moins la hauteur du « O » autour du logo.
-
-## 3. Couleurs
-
-| Rôle | Nom | Hex | Usage |
+| Nom | Hex | Rôle | Dosage |
 |---|---|---|---|
-| Fond | **Encre** | `#14181F` | Arrière-plan principal |
-| Surface | **Ardoise foncée** | `#1E2430` | Panneaux, ligne sélectionnée |
-| Texte | **Nuage** | `#E6EAF0` | Texte courant |
-| Texte secondaire | **Brume** | `#8B95A7` | Dates, métadonnées, mails lus |
-| Primaire | **Sarcelle** | `#2EC4B6` | Titres, bordure active, liens, logo |
-| Accent | **Ambre** | `#FFB703` | Non lus, notifications, étiquettes de modules |
-| Erreur | **Corail** | `#EF476F` | Erreurs, suppression |
-| Succès | **Menthe** | `#6BD49A` | Envoi réussi, connexion OK |
+| Cobalt | `#1F3BD1` | Marque, liens, sélection | ~22 % |
+| Rouge postal | `#E8412C` | Non lus, bouton Écrire, alertes | ~5 % |
+| Marine | `#0D1A4A` | Texte, mode nuit | ~11 % |
+| Ciel | `#EAF0FF` | Panneaux | |
+| Papier | `#FFFFFF` | Fond | ~62 % avec Ciel |
 
-Règles :
-- La Sarcelle est **la** couleur d'OpenMail : une seule zone active à la fois en Sarcelle.
-- L'Ambre attire l'œil : à réserver à ce qui demande une action (non lu, alerte).
-- Contraste texte/fond ≥ 4,5:1 (Nuage sur Encre ≈ 14:1, Brume sur Encre ≈ 6:1).
-- Ne jamais transmettre une info **uniquement** par la couleur : non lu = `●` + Ambre + gras.
+La bordure « par avion » (bandes rouges, blanches et bleues à 45°) est le **seul ornement** : en haut des fenêtres, en bas de page, sur les enveloppes. Pas ailleurs.
 
-Un thème clair (fond `#F7F8FA`, texte `#14181F`, Sarcelle foncée `#138A80`) est prévu pour plus tard.
+Terminal (fond Marine) : Cobalt éclairci `#8FA2FF` et Rouge éclairci `#FF7A66` pour garder le contraste.
 
-## 4. Typographie
+## Typographie
 
-- **Terminal** : la police de l'utilisateur. Recommandées : *JetBrains Mono*, *Fira Code*, *Iosevka*.
-- **Site, docs, future appli desktop** : *Inter* pour le texte, *JetBrains Mono* pour le code. Toutes deux libres (OFL).
-- Hiérarchie par la **graisse** (gras = non lu / titre), pas par la taille.
+- **Archivo** (largeur variable, élargie à 110–125 %) : titres, logo.
+- **Atkinson Hyperlegible** : texte de l'interface et des mails, très lisible.
+- **Martian Mono** : terminal et code.
 
-## 5. Interface
+Toutes libres (licence OFL).
 
-- Coins arrondis (`╭╮╰╯`) pour les panneaux.
-- Panneau actif : bordure Sarcelle ; panneaux inactifs : bordure Brume.
-- Étiquettes des modules entre crochets, en Ambre : `[idée]`.
-- Icônes : caractères Unicode simples (`●` non lu, `✉` message, `↗` envoyé, `⚠` erreur). Pas d'emoji coloré.
-- Espacement : 1 caractère de marge intérieure dans chaque panneau.
+## Ton
 
-## 6. Pour les modules
+Comme un bon facteur : direct, aimable, jamais technique sans raison. On tutoie.
 
-Un module tiers **utilise les couleurs du thème** (`openmail_tui::theme`) au lieu de codes en dur, pour que tout reste cohérent quand l'utilisateur change de thème.
+| Oui | Non |
+|---|---|
+| Mot de passe refusé par le serveur. Vérifie-le dans les réglages du compte. | AUTH FAILED 535 5.7.8 |
+| Rien de neuf. Profites-en pour écrire à quelqu'un. | Aucun élément à afficher. |
+| Envoyé à Bob. | Opération effectuée avec succès ! |

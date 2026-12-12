@@ -1,13 +1,15 @@
-//! Thème visuel d'OpenMail — voir `docs/CHARTE_GRAPHIQUE.md`.
+//! Thème visuel d'OpenMail, identité « Par avion » (version nuit pour le terminal).
+//! Voir `docs/CHARTE_GRAPHIQUE.md` et `docs/charte/index.html`.
+//! ENCRE = Marine, SARCELLE = Cobalt éclairci, AMBRE = Rouge postal éclairci.
 
 use ratatui::style::{Color, Modifier, Style};
 
-pub const ENCRE: Color = Color::Rgb(0x14, 0x18, 0x1F);
-pub const ARDOISE: Color = Color::Rgb(0x1E, 0x24, 0x30);
-pub const NUAGE: Color = Color::Rgb(0xE6, 0xEA, 0xF0);
-pub const BRUME: Color = Color::Rgb(0x8B, 0x95, 0xA7);
-pub const SARCELLE: Color = Color::Rgb(0x2E, 0xC4, 0xB6);
-pub const AMBRE: Color = Color::Rgb(0xFF, 0xB7, 0x03);
+pub const ENCRE: Color = Color::Rgb(0x0D, 0x1A, 0x4A);
+pub const ARDOISE: Color = Color::Rgb(0x16, 0x24, 0x5E);
+pub const NUAGE: Color = Color::Rgb(0xEA, 0xF0, 0xFF);
+pub const BRUME: Color = Color::Rgb(0x7B, 0x88, 0xB8);
+pub const SARCELLE: Color = Color::Rgb(0x8F, 0xA2, 0xFF);
+pub const AMBRE: Color = Color::Rgb(0xFF, 0x7A, 0x66);
 pub const CORAIL: Color = Color::Rgb(0xEF, 0x47, 0x6F);
 pub const MENTHE: Color = Color::Rgb(0x6B, 0xD4, 0x9A);
 
