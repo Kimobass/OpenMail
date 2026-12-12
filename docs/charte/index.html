@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenMail — esquisses de charte graphique</title>
+<meta name="claude:search" content="Planche d'esquisses de la charte graphique d'OpenMail, une interface mail libre écrite en Rust. On y voit trois pistes de logo en enveloppe, la palette de couleurs bleu nuit, bleu-vert et ambre, la typographie et deux maquettes d'interface, en terminal et en appli de bureau. Sorte de brand board ou moodboard d'identité visuelle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F8FA,#14181F);--ink:light-dark(#14181F,#E6EAF0);--soft:light-dark(#5B6577,#8B95A7);--card:light-dark(#fff,#1E2430);--line:light-dark(#DDE2EA,#2A3242);
+--encre:#14181F;--ardoise:#1E2430;--nuage:#E6EAF0;--brume:#8B95A7;--sarcelle:#2EC4B6;--ambre:#FFB703;--corail:#EF476F;--menthe:#6BD49A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}h1{font-size:clamp(34px,6vw,52px);font-weight:700}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:18px}
+p{margin:0 0 1em;max-width:65ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{background:var(--encre);color:var(--nuage);padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{color:#B9C1CE;font-size:18px}
+.hero svg{width:100%;max-width:460px;height:auto;justify-self:center}
+.note{font-size:13px;color:var(--soft)}
+.hero .note{color:var(--brume)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.logo-box{border-radius:10px;height:170px;display:grid;place-items:center;margin-bottom:14px}
+.logo-box svg{height:110px;width:auto}
+.dark{background:var(--encre)}.light{background:#fff;border:1px solid var(--line)}.teal{background:var(--sarcelle)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--sarcelle);color:var(--encre);margin-bottom:8px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw div:first-child{height:96px}.sw div:last-child{padding:12px 14px;font-size:14px}
+.sw b{display:block;font-size:16px}.sw code{font:13px "JetBrains Mono",monospace;color:var(--soft)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.big{font-size:clamp(40px,7vw,72px);font-weight:700;line-height:1}
+.mono{font-family:"JetBrains Mono",monospace}
+.term{background:var(--encre);color:var(--nuage);border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre;border:1px solid #2A3242}
+.t{color:var(--sarcelle);font-weight:700}.a{color:var(--ambre)}.b{color:var(--brume)}.m{color:var(--menthe)}.w{font-weight:700}
+.app{background:var(--encre);border-radius:14px;overflow:hidden;border:1px solid #2A3242;display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1.4fr);min-height:340px;color:var(--nuage);font-size:14px}
+.app aside{background:#10141A;padding:16px;display:flex;flex-direction:column;gap:6px}
+.app aside .nav{padding:7px 10px;border-radius:8px;color:var(--brume)}.app aside .on{background:var(--ardoise);color:var(--nuage)}
+.app aside .cta{background:var(--sarcelle);color:var(--encre);font-weight:700;border-radius:8px;padding:9px 10px;margin-bottom:10px;text-align:center}
+.app .list{border-right:1px solid #2A3242}
+.app .row{padding:12px 16px;border-bottom:1px solid #222938}
+.app .row.sel{background:var(--ardoise);box-shadow:inset 3px 0 var(--sarcelle)}
+.app .row .s{color:var(--brume);font-size:13px}
+.app .read{padding:20px}
+.pill{font-size:12px;color:var(--ambre);border:1px solid var(--ambre);border-radius:99px;padding:0 8px;margin-left:6px}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.dos ul{margin:0;padding-left:1.2em}.dos li{margin-bottom:6px}
+.do h3{color:var(--menthe)}.dont h3{color:var(--corail)}
+@media(max-width:760px){.hero .wrap,.type,.dos{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.app aside,.app .read{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag">Esquisses · v0.1</span>
+   <h1>OpenMail : une enveloppe ouverte, un outil calme</h1>
+   <p>Trois pistes de logo, une palette bleu nuit, bleu-vert et ambre, et deux maquettes d'interface. La piste A est celle appliquée aujourd'hui dans l'appli.</p>
+   <p class="note">Détails dans docs/CHARTE_GRAPHIQUE.md du dépôt.</p>
+  </div>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Logo OpenMail : enveloppe ouverte dont le rabat forme un chevron">
+   <rect x="40" y="70" width="320" height="200" rx="28" fill="none" stroke="#2EC4B6" stroke-width="14"/>
+   <path d="M60 92 L200 190 L340 92" fill="none" stroke="#E6EAF0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M120 30 L200 80 L280 30" fill="none" stroke="#2EC4B6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+   <circle cx="338" cy="82" r="22" fill="#FFB703"/>
+  </svg>
+ </div>
+</header>
+
+<main>
+<section><div class="wrap">
+ <h2>Trois pistes de logo</h2>
+ <p>Toutes partent de l'enveloppe ouverte. Elles diffèrent par ce qu'elles mettent en avant : l'ouverture, le terminal ou les modules.</p>
+ <div class="grid" id="logos"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Palette : la Sarcelle mène, l'Ambre signale</h2>
+ <p>Une seule zone active à la fois en Sarcelle. L'Ambre est réservé à ce qui demande une action : non lus, alertes, étiquettes de modules.</p>
+ <div class="swatches" id="sw"></div>
+ <p class="note" style="margin-top:14px">Contraste : Nuage sur Encre ≈ 14:1, Brume sur Encre ≈ 6:1 (au-dessus du minimum 4,5:1).</p>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Typographie : Inter pour lire, JetBrains Mono pour le terminal</h2>
+ <div class="type">
+  <div class="card"><div class="big">Aa</div><h3 style="margin-top:12px">Inter</h3><p>Site, documentation, future appli de bureau. La hiérarchie passe par la graisse, pas par la taille.</p></div>
+  <div class="card"><div class="big mono">Aa</div><h3 style="margin-top:12px" class="mono">JetBrains Mono</h3><p>Interface terminal et code. Recommandées aussi : Fira Code, Iosevka. Toutes libres (licence OFL).</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Maquette 1 : le terminal, tel qu'il existe aujourd'hui</h2>
+ <div class="term"><span class="t">╭ ✉ OpenMail · mémoire (démo) · modules : keyword-tagger ─╮</span><span class="b">╭ Message ───────────────────────╮</span>
+<span class="t">│</span>   <span class="b">alice@example.org — Bienvenue sur OpenMail</span>        <span class="t">│</span><span class="b">│</span> <span class="b">De :</span> alice@example.org          <span class="b">│</span>
+<span class="t">│</span> <span class="a">●</span> <span class="w">bob@example.org — Idée de module</span> <span class="a">[idée]</span>              <span class="t">│</span><span class="b">│</span> <span class="t">Bienvenue sur OpenMail</span>        <span class="b">│</span>
+<span class="t">│</span> <span class="a">●</span> <span class="w">carol@example.org — Réunion</span>                         <span class="t">│</span><span class="b">│</span>                               <span class="b">│</span>
+<span class="t">│</span>                                                        <span class="t">│</span><span class="b">│</span> Une interface mail libre et   <span class="b">│</span>
+<span class="t">╰────────────────────────────────────────────────────────╯</span><span class="b">╰───────────────────────────────╯</span>
+ <span class="m">✓ Message envoyé à ami@example.org.</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Maquette 2 : une future appli de bureau</h2>
+ <p>Même palette, mêmes règles. Piste pour plus tard, si l'on ajoute une version graphique.</p>
+ <div class="app">
+  <aside><div class="cta">✎ Écrire</div><div class="nav on">Boîte de réception · 2</div><div class="nav">Envoyés</div><div class="nav">Brouillons</div><div class="nav">Archives</div><div class="nav" style="margin-top:auto">⚙ Modules</div></aside>
+  <div class="list" id="rows"></div>
+  <div class="read"><div class="b" style="font-size:13px">bob@example.org · aujourd'hui 10:42</div><h3 style="margin:6px 0 14px;color:var(--sarcelle)">Idée de module</h3><p>Et si on ajoutait un module de filtres anti-spam ?</p><p class="b">Tout module tiers reprend les couleurs du thème, pour rester cohérent.</p></div>
+ </div>
+ <p class="note" style="margin-top:10px">Mails d'exemple.</p>
+</div></section>
+
+<section><div class="wrap">
+ <h2>À faire, à éviter</h2>
+ <div class="dos">
+  <div class="card do"><h3>À faire</h3><ul><li>Tutoyer, phrases courtes : « Connexion refusée : vérifie ton mot de passe ».</li><li>Doubler la couleur d'un signe : non lu = ● + Ambre + gras.</li><li>Coins arrondis, une case de marge intérieure.</li></ul></div>
+  <div class="card dont"><h3>À éviter</h3><ul><li>Le jargon brut : « AUTH FAILED 535 ».</li><li>Plusieurs zones en Sarcelle en même temps.</li><li>Les emoji en couleur comme icônes.</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<script>
+{
+const env=(fr,st,acc)=>`<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="20" y="35" width="160" height="100" rx="16" fill="none" stroke="${fr}" stroke-width="9"/><path d="M32 48 L100 98 L168 48" fill="none" stroke="${st}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${acc}</svg>`;
+const logos=[
+ {n:'A · Enveloppe ouverte',d:'Le rabat relevé dessine un chevron : le mail est ouvert, le code aussi. Piste retenue.',bg:'dark',svg:env('#2EC4B6','#E6EAF0','<path d="M60 15 L100 40 L140 15" fill="none" stroke="#2EC4B6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><circle cx="168" cy="42" r="11" fill="#FFB703"/>')},
+ {n:'B · Invite de commande',d:'Un › au centre de l’enveloppe : clin d’œil direct au terminal, plus « technique ».',bg:'light',svg:`<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="20" y="25" width="160" height="100" rx="16" fill="#14181F"/><path d="M75 55 L105 75 L75 95" fill="none" stroke="#2EC4B6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="88" width="30" height="8" rx="3" fill="#FFB703"/></svg>`},
+ {n:'C · Briques',d:'L’enveloppe faite de quatre carrés emboîtés : met en avant le côté modulable.',bg:'teal',svg:`<svg viewBox="0 0 200 150" aria-hidden="true"><g fill="#14181F"><rect x="30" y="30" width="66" height="42" rx="8"/><rect x="104" y="30" width="66" height="42" rx="8"/><rect x="30" y="80" width="66" height="42" rx="8"/></g><rect x="104" y="80" width="66" height="42" rx="8" fill="#FFB703"/><path d="M40 40 L100 76 L160 40" fill="none" stroke="#2EC4B6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+];
+document.getElementById('logos').innerHTML=logos.map(l=>`<div class="card"><div class="logo-box ${l.bg}">${l.svg}</div><h3>${l.n}</h3><p style="margin:0">${l.d}</p></div>`).join('');
+const sw=[['Encre','#14181F','Fond'],['Ardoise','#1E2430','Surfaces, sélection'],['Nuage','#E6EAF0','Texte'],['Brume','#8B95A7','Texte secondaire, lus'],['Sarcelle','#2EC4B6','Couleur principale'],['Ambre','#FFB703','Non lus, alertes'],['Corail','#EF476F','Erreurs'],['Menthe','#6BD49A','Succès']];
+document.getElementById('sw').innerHTML=sw.map(([n,h,u])=>`<div class="sw"><div style="background:${h}"></div><div><b>${n}</b>${u}<br><code>${h}</code></div></div>`).join('');
+const rows=[['alice@example.org','Bienvenue sur OpenMail',0,''],['bob@example.org','Idée de module',1,'idée'],['carol@example.org','Réunion',1,'']];
+document.getElementById('rows').innerHTML=rows.map(([f,s,u,t],i)=>`<div class="row${i==1?' sel':''}"><div class="${u?'w':'b'}">${u?'<span class="a">● </span>':''}${f}${t?`<span class="pill">${t}</span>`:''}</div><div class="s">${s}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
